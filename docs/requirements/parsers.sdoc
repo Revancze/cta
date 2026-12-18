@@ -75,3 +75,18 @@ TITLE: Detail výsledku se neztratí
 STATEMENT: Co report uvádí nad rámec šesti stavů (například Timeout, Warning, xfail, Setup), se uloží do OutcomeDetail, jen pokud to report říká v pevné podobě. Na detailu nezávisí verdikt. U sloučených výsledků patří detail k výsledku, který vyhrál.
 
 [[/SECTION]]
+
+[[SECTION]]
+TITLE: xUnit v2 XML
+
+[REQUIREMENT]
+UID: CTA-PARSE-011
+TITLE: xUnit v2 XML se přečte úplně
+STATEMENT: Parser přečte xUnit v2 XML z xunit.console, z runneru xunit.v3 i z XunitXml.TestLoggeru včetně celého jména testu, sestavení, výsledku, doby běhu, chyby, důvodu přeskočení a výstupu. Stejný test má stejné plné jméno ve všech zdrojích i v TRX. Selhaný úklid (cleanup) nemění verdikt testu.
+
+[REQUIREMENT]
+UID: CTA-PARSE-012
+TITLE: Neúplný xUnit report se odmítne
+STATEMENT: Report s jiným kořenem, se sestavením bez celkového počtu, s počty, které nesedí s tím, co report uvádí, s neznámým výsledkem, neplatnou dobou běhu nebo s fatální chybou běhu parser odmítne. Počet, který nástroj neuvádí, se nekontroluje.
+
+[[/SECTION]]

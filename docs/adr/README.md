@@ -20,3 +20,4 @@ když se rozhodnutí změní, vznikne nový ADR a starý dostane stav `Nahrazeno
 | [0011](0011-junit-xml-dialects.md) | Dialekty JUnit XML | Přijato |
 | [0012](0012-nunit3-xml.md) | NUnit 3 XML | Přijato |
 | [0013](0013-outcome-detail.md) | Detail výsledku | Přijato |:
+| [0014](0014-xunit-v2-xml.md) | xUnit v2 XML | Přijato |

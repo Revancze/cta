@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<assemblies timestamp="12/18/2026 21:36:14">
+  <assembly name="C:\work\sample\bin\Debug\net472\x2.DLL" environment="64-bit .NET 4.0.30319.42000 [collection-per-class, non-parallel]" test-framework="xUnit.net 2.9.3.0" run-date="2026-12-18" run-time="21:36:13" config-file="C:\work\sample\xunit.runner.console\2.9.3\tools\net472\xunit.console.exe.Config" total="13" passed="7" failed="5" skipped="1" time="0.949" errors="1">
+    <errors>
+      <error type="test-class-cleanup" name="Sample.Tests.UsesBadCleanup">
+        <failure exception-type="System.InvalidOperationException">
+          <message><![CDATA[System.InvalidOperationException : fixture cleanup exploded]]></message>
+          <stack-trace><![CDATA[   v Sample.Tests.BadCleanupFixture.Dispose() v C:\work\sample\More.cs:řádek 5
+   v Xunit.Sdk.ExceptionAggregator.Run(Action code) v /_/src/xunit.core/Sdk/ExceptionAggregator.cs:řádek 73]]></stack-trace>
+        </failure>
+      </error>
+    </errors>
+    <collection total="6" passed="3" failed="2" skipped="1" name="Test collection for Sample.Tests.CalculatorTests" time="0.568">
+      <test name="Sample.Tests.CalculatorTests.Skipped" type="Sample.Tests.CalculatorTests" method="Skipped" time="0" result="Skip">
+        <reason><![CDATA[not today]]></reason>
+      </test>
+      <test name="Sample.Tests.CalculatorTests.Fails" type="Sample.Tests.CalculatorTests" method="Fails" time="0.5611675" result="Fail">
+        <failure exception-type="Xunit.Sdk.EqualException">
+          <message><![CDATA[Assert.Equal() Failure: Values differ\r\nExpected: 1\r\nActual:   2]]></message>
+          <stack-trace><![CDATA[   v Xunit.Assert.Equal[T](T expected, T actual, IEqualityComparer`1 comparer) v /_/src/xunit.assert/Asserts/EqualityAsserts.cs:řádek 154
+   v Sample.Tests.CalculatorTests.Fails() v C:\work\sample 5]]></stack-trace>
+        </failure>
+      </test>
+      <test name="Sample.Tests.CalculatorTests.Throws" type="Sample.Tests.CalculatorTests" method="Throws" time="0.0011278" result="Fail">
+        <failure exception-type="System.InvalidOperationException">
+          <message><![CDATA[System.InvalidOperationException : boom <&> 42]]></message>
+          <stack-trace><![CDATA[   v Sample.Tests.CalculatorTests.Throws() v C:\work\sample 8]]></stack-trace>
+        </failure>
+      </test>
+      <test name="Sample.Tests.CalculatorTests.Passes" type="Sample.Tests.CalculatorTests" method="Passes" time="0.0050529" result="Pass">
+        <output><![CDATA[hello output
+]]></output>
+      </test>
+      <test name="Sample.Tests.CalculatorTests.Param(x: 1)" type="Sample.Tests.CalculatorTests" method="Param" time="0.0004071" result="Pass" />
+      <test name="Sample.Tests.CalculatorTests.Param(x: 2)" type="Sample.Tests.CalculatorTests" method="Param" time="0.0000107" result="Pass" />
+    </collection>
+    <collection total="1" passed="0" failed="1" skipped="0" name="Test collection for Sample.Tests.BadFixture" time="0.000">
+      <test name="Sample.Tests.BadFixture.NeverRuns" type="Sample.Tests.BadFixture" method="NeverRuns" time="0" result="Fail">
+        <failure exception-type="System.InvalidOperationException">
+          <message><![CDATA[System.InvalidOperationException : ctor exploded]]></message>
+          <stack-trace><![CDATA[   v Sample.Tests.BadFixture..ctor() v C:\work\sample 13]]></stack-trace>
+        </failure>
+      </test>
+    </collection>
+    <collection total="4" passed="3" failed="1" skipped="0" name="Test collection for Sample.Tests.DuplicateNames" time="0.002">
+      <test name="Sample.Tests.DuplicateNames.LongText(value: \&quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\&quot;···)" type="Sample.Tests.DuplicateNames" method="LongText" time="0.0003511" result="Pass" />
+      <test name="Sample.Tests.DuplicateNames.LongText(value: \&quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\&quot;···)" type="Sample.Tests.DuplicateNames" method="LongText" time="0.0000293" result="Pass" />
+      <test name="Sample.Tests.DuplicateNames.SameDisplay(value: same)" type="Sample.Tests.DuplicateNames" method="SameDisplay" time="0.0000917" result="Pass" />
+      <test name="Sample.Tests.DuplicateNames.SameDisplay(value: same)" type="Sample.Tests.DuplicateNames" method="SameDisplay" time="0.0016066" result="Fail">
+        <failure exception-type="Xunit.Sdk.TrueException">
+          <message><![CDATA[Assert.True() Failure\r\nExpected: True\r\nActual:   False]]></message>
+          <stack-trace><![CDATA[   v Xunit.Assert.True(Nullable`1 condition, String userMessage) v /_/src/xunit.assert/Asserts/BooleanAsserts.cs:řádek 142
+   v Sample.Tests.DuplicateNames.SameDisplay(Opaque value) v C:\work\sample 13]]></stack-trace>
+        </failure>
+      </test>
+    </collection>
+    <collection total="1" passed="0" failed="1" skipped="0" name="Test collection for Sample.Tests.TimeoutsV2" time="0.000">
+      <test name="Sample.Tests.TimeoutsV2.TimesOut" type="Sample.Tests.TimeoutsV2" method="TimesOut" time="0" result="Fail">
+        <failure exception-type="Xunit.Sdk.TestTimeoutException">
+          <message><![CDATA[Test execution timed out after 50 milliseconds]]></message>
+          <stack-trace><![CDATA[   v Xunit.Sdk.XunitTestInvoker.<InvokeTimeoutTestMethodAsync>d__8.MoveNext() v /_/src/xunit.execution/Sdk/Frameworks/Runners/XunitTestInvoker.cs:řádek 120
+--- Konec trasování zásobníku z předchozího místa, ze kterého byla vyvolána výjimka ---
+   v System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   v System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   v Xunit.Sdk.TestInvoker`1.<<RunAsync>b__46_0>d.MoveNext() v /_/src/xunit.execution/Sdk/Frameworks/Runners/TestInvoker.cs:řádek 180
+--- Konec trasování zásobníku z předchozího místa, ze kterého byla vyvolána výjimka ---
+   v System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   v System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   v Xunit.Sdk.ExceptionAggregator.<RunAsync>d__10`1.MoveNext() v /_/src/xunit.core/Sdk/ExceptionAggregator.cs:řádek 107]]></stack-trace>
+        </failure>
+      </test>
+    </collection>
+    <collection total="1" passed="1" failed="0" skipped="0" name="Test collection for Sample.Tests.UsesBadCleanup" time="0.000">
+      <test name="Sample.Tests.UsesBadCleanup.Runs" type="Sample.Tests.UsesBadCleanup" method="Runs" time="0.0001158" result="Pass" />
+    </collection>
+  </assembly>
+</assemblies>

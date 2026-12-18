@@ -132,18 +132,17 @@ internal static partial class ReportParsing
 
         string? exceptionType = null;
         var text = message;
+        var match = message is null ? Match.Empty : ExceptionPrefixPattern().Match(message);
+        if (match.Success)
+        {
+            // The same failure must group the same way, with or without a declared type.
+            exceptionType = match.Groups[1].Value;
+            text = message![match.Length..];
+        }
+
         if (declaredType is not null && ExceptionNamePattern().IsMatch(declaredType))
         {
             exceptionType = declaredType;
-        }
-        else if (message is not null)
-        {
-            var match = ExceptionPrefixPattern().Match(message);
-            if (match.Success)
-            {
-                exceptionType = match.Groups[1].Value;
-                text = message[match.Length..];
-            }
         }
 
         return new Failure

@@ -20,6 +20,8 @@ public sealed class ReportFormatDetectorTests : IDisposable
     [InlineData("nunit3.xml", ReportFormat.NUnit3)]
     [InlineData("nunit3-console.xml", ReportFormat.NUnit3)]
     [InlineData("xunit-v2.xml", ReportFormat.XUnit2)]
+    [InlineData("xunit2-console.xml", ReportFormat.XUnit2)]
+    [InlineData("xunit3-console.xml", ReportFormat.XUnit2)]
     public void Sample_report_is_recognised(string sample, ReportFormat expected)
     {
         Assert.Equal(expected, ReportFormatDetector.Detect(SamplePath(sample)));

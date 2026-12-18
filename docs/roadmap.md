@@ -171,7 +171,7 @@ při 10 000.
 ### F2 – Parsery
 
 - [x] TRX (`dotnet test --logger trx`), základní formát: xUnit a NUnit; TRX z Microsoft.Testing.Platform zatím neověřený
-- [ ] xUnit v2 XML; `dotnet test` ho sám nevytvoří, potřebuje `xunit.console` nebo logger
+- [x] xUnit v2 XML; `dotnet test` ho sám nevytvoří, potřebuje `xunit.console` nebo logger
       třetí strany
 - [x] NUnit 3 XML (vrátí `Inconclusive`); `dotnet test` ho sám nevytvoří, potřebuje
       `nunit3-console` nebo logger třetí strany
@@ -305,8 +305,9 @@ CREATE TABLE Failures (                   -- každá zpráva uložená jen jedno
 CREATE TABLE Results (
     RunId          INTEGER NOT NULL REFERENCES Runs(RunId) ON DELETE CASCADE,
     TestCaseId     INTEGER NOT NULL REFERENCES TestCases(TestCaseId),
-    Outcome        TEXT NOT NULL CHECK     OutcomeDetail  TEXT,                   -- co report říká navíc: Timeout, Warning, xfail… (Outcome IN
+    Outcome        TEXT NOT NULL CHECK (Outcome IN
                    ('Passed','Failed','Error','Skipped','NotRun','Inconclusive')),
+    OutcomeDetail  TEXT,                   -- co report říká navíc: Timeout, Warning, xfail…
     DurationMs     INTEGER NOT NULL,
     Occurrences    INTEGER NOT NULL DEFAULT 1,  -- výskyty stejného jména v runu
     FailureId      INTEGER REFERENCES Failures(FailureId),
